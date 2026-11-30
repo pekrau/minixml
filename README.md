@@ -45,6 +45,12 @@ t.append("I love SVG!")
 svg.append(t)
 
 
+# Accessing and modifying element attributes.
+assert t["x"] == "5"
+t["fill"] = "yellow"
+assert t["fill"] == "yellow"
+
+
 # Serialize the Element tree into XML code; the XML declaration is prepended.
 xmlcode = minixml.unparse(svg, indent=2)
 
@@ -63,7 +69,7 @@ Produces:
 <?xml version="1.0" encoding="utf-8"?>
 <svg width="320" height="130" xmlns="http://www.w3.org/2000/svg">
   <rect width="300" height="100" x="10" y="10" style="fill:rgb(0,0,255);stroke-width:3;stroke:red"/>
-  <text x="5" y="15" fill="red">I love SVG!</text>
+  <text x="5" y="15" fill="yellow">I love SVG!</text>
 </svg>
 ```
 
@@ -94,12 +100,12 @@ Minimalist package for reading, writing, creating and editing an XML element tre
 
 # minixml.element
 
-Class to represent an XML element.
+Class Element representing an XML element.
 
 An instance of Element has a tag, attributes, children and possibly a
 parent. An instance can be part of at most one element tree. All
-operations should be performed using the methods, which will maintain
-the integrity of the references between instances.
+operations should be performed using the methods described below,
+which will maintain the integrity of the references between instances.
 
 <a id="minixml.element.Element"></a>
 
@@ -109,7 +115,7 @@ the integrity of the references between instances.
 class Element()
 ```
 
-XML element having a tag, attributes, parent (if any) and children (if any).
+XML element having tag, attributes, parent and children.
 
 <a id="minixml.element.Element.__init__"></a>
 
@@ -129,51 +135,52 @@ The instance is initialized as a root element (i.e. it has no parent).
 def __str__()
 ```
 
-Return the string representation of the element's starting tag.
+Return the beginning of the element's XML code.
 
 <a id="minixml.element.Element.__getitem__"></a>
 
 #### \_\_getitem\_\_
 
 ```python
-def __getitem__(key: [int, str])
+def __getitem__(key: int | str)
 ```
 
-If 'key' is int, get the key'th child.
-If 'key' is str, get the value of the attribute.
+- If `key` is int, get the key'th child.
+- If `key` is str, get the value of the attribute.
 
 <a id="minixml.element.Element.__setitem__"></a>
 
 #### \_\_setitem\_\_
 
 ```python
-def __setitem__(key: [int, str], value)
+def __setitem__(key: int | str, value)
 ```
 
-If 'key' is int, set the key'th child. Convert value to str if not Element.
-If 'key' is str, set the value of the attribute.
+- If `key` is int, set the key'th child. Convert value to str if not Element.
+- If `key` is str, set the value of the attribute.
+The value is first converted to str.
 
 <a id="minixml.element.Element.__delitem__"></a>
 
 #### \_\_delitem\_\_
 
 ```python
-def __delitem__(key: [int, str])
+def __delitem__(key: int | str)
 ```
 
-If 'key' is int, delete the key'th child.
-If 'key' is str, delete the attribute.
+- If `key` is int, delete the key'th child.
+- If `key` is str, delete the attribute.
 
 <a id="minixml.element.Element.__contains__"></a>
 
 #### \_\_contains\_\_
 
 ```python
-def __contains__(key: [str, Element])
+def __contains__(key: str | Element)
 ```
 
-If 'key' is str, does this element have the given attribute?
-If 'key' is an Element instance, is it among the children?
+- If `key` is str, does this element have the given attribute?
+- If `key` is an Element instance, is it among the children?
 
 <a id="minixml.element.Element.__iter__"></a>
 
@@ -210,7 +217,7 @@ Are this element and the other equal, recursively? Ignores the parent.
 #### \_\_iadd\_\_
 
 ```python
-def __iadd__(other: [str, Element])
+def __iadd__(other: str | Element)
 ```
 
 Append the other element to the end of the list of children of this element.
@@ -232,7 +239,7 @@ Return the tag of this element; read-only.
 
 ```python
 @property
-def parent() -> [None, Element]
+def parent() -> None | Element
 ```
 
 Return the parent, if any, of this element; read-only.
@@ -305,7 +312,7 @@ Depth of hierarchy for this element; number of parent steps to root.
 def get(key: str, default=None)
 ```
 
-Get the value of the 'key' attribute, or return the default if not present.
+Get the value of the `key` attribute, or return the default if not present.
 
 <a id="minixml.element.Element.set"></a>
 
@@ -315,57 +322,57 @@ Get the value of the 'key' attribute, or return the default if not present.
 def set(key: str, value) -> None
 ```
 
-Set the value of the attribute in this element.
+Set the value (converted to str) of the attribute in this element.
 
 <a id="minixml.element.Element.index"></a>
 
 #### index
 
 ```python
-def index(other: [str, Element]) -> int
+def index(other: str | Element) -> int
 ```
 
-Return the slot number for 'other' among the children of this element.
+Return the position for `other` among the children of this element.
 Checks for element equality, not identity.
-Raise IndexError if not present.
+Raise ValueError if not present.
 
 <a id="minixml.element.Element.append"></a>
 
 #### append
 
 ```python
-def append(other: [str, Element]) -> None
+def append(other: str | Element) -> None
 ```
 
-Append the other element to the end of the list of children of this element.
+Append `other` element to the end of the list of children of this element.
 
 <a id="minixml.element.Element.insert"></a>
 
 #### insert
 
 ```python
-def insert(i: int, other: [str, Element]) -> None
+def insert(i: int, other: str | Element) -> None
 ```
 
-Insert 'other' at position 'i' in the list of children of this element.
+Insert `other` at position `i` in the list of children of this element.
 
 <a id="minixml.element.Element.replace"></a>
 
 #### replace
 
 ```python
-def replace(i: int, other: [str, Element]) -> [str, Element]
+def replace(i: int, other: str | Element) -> str | Element
 ```
 
-Replace the element at position 'i' in the list of children of
-this element with 'other'. The replaced element is returned.
+Replace the element at position `i` in the list of children of
+this element with `other`. The replaced element is returned.
 
 <a id="minixml.element.Element.pop"></a>
 
 #### pop
 
 ```python
-def pop(i: [int, None] = None) -> [str, Element]
+def pop(i: int | None = None) -> str | Element
 ```
 
 Remove the element at position i (last if None) and return it.
@@ -403,18 +410,15 @@ def copy() -> Element
 Make a copy of this element and its children (i.e. deepcopy).
 The returned copy element has no parent.
 
-<a id="minixml.element.Element.walk"></a>
+<a id="minixml.element.Element.iter"></a>
 
-#### walk
+#### iter
 
 ```python
-def walk(test=None)
+def iter()
 ```
 
-Walk over this element and all its Element children recursively,
-yielding those elements that match the given test function.
-If no test function given, yield all.
-NOTE: The test function must handle both Element instances and strings.
+Yield this element and all its Element children recursively.
 
 <a id="minixml.element.Element.diff"></a>
 
@@ -439,7 +443,7 @@ Parse XML code into an Element tree, and unparse an Element tree into XML code.
 #### parse
 
 ```python
-def parse(content, element_class=Element)
+def parse(content: str, element_class=Element)
 ```
 
 Parse the given XML content (string). Return the root XML element.
@@ -460,12 +464,15 @@ Return the root Element.
 #### unparse
 
 ```python
-def unparse(element, indent=0, decl='<?xml version="1.0" encoding="utf-8"?>')
+def unparse(element: Element,
+            indent: int = 0,
+            decl: str = '<?xml version="1.0" encoding="utf-8"?>')
 ```
 
 Return the XML code for the element and its children as a string.
-'indent' is the number of blanks to use for each indentation level.
-The 'decl' value is output first if it is a non-empty string.
+
+- `indent` is the number of blanks to use for each indentation level.
+- `decl` is output first if it is non-empty.
 
 <a id="minixml.io.write"></a>
 
@@ -473,13 +480,15 @@ The 'decl' value is output first if it is a non-empty string.
 
 ```python
 def write(outfile,
-          element,
-          indent=0,
-          decl='<?xml version="1.0" encoding="utf-8"?>')
+          element: Element,
+          indent: int = 0,
+          decl: str = '<?xml version="1.0" encoding="utf-8"?>')
 ```
 
 Write the XML of the element and its children into the open file object.
-The 'decl' value is output first if it is a non-empty string.
+
+- `indent` is the number of blanks to use for each indentation level.
+- `decl` is output first if it is non-empty.
 
 <a id="minixml.io.ContentHandler"></a>
 

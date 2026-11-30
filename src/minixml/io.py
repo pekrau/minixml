@@ -1,8 +1,5 @@
 "Parse XML code into an Element tree, and unparse an Element tree into XML code."
 
-__all__ = ["parse", "read", "unparse", "write"]
-
-
 import io
 import xml.sax
 from xml.sax.saxutils import quoteattr, escape, unescape
@@ -10,7 +7,7 @@ from xml.sax.saxutils import quoteattr, escape, unescape
 from .element import Element
 
 
-def parse(content, element_class=Element):
+def parse(content: str, element_class=Element):
     "Parse the given XML content (string). Return the root XML element."
     return read(io.StringIO(content), element_class=element_class)
 
@@ -27,25 +24,35 @@ def read(filepath_or_stream, element_class=Element):
     return content_handler.root
 
 
-def unparse(element, indent=0, decl='<?xml version="1.0" encoding="utf-8"?>'):
+def unparse(
+    element: Element,
+    indent: int = 0,
+    decl: str = '<?xml version="1.0" encoding="utf-8"?>',
+):
     """Return the XML code for the element and its children as a string.
-    'indent' is the number of blanks to use for each indentation level.
-    The 'decl' value is output first if it is a non-empty string.
+
+    - `indent` is the number of blanks to use for each indentation level.
+    - `decl` is output first if it is non-empty.
     """
-    assert isinstance(indent, int) and indent >= 0
     outfile = io.StringIO()
-    write(outfile, element, indent=indent, decl=decl)
+    write(outfile, element, indent=max(0, indent), decl=decl)
     return outfile.getvalue()
 
 
-def write(outfile, element, indent=0, decl='<?xml version="1.0" encoding="utf-8"?>'):
+def write(
+    outfile,
+    element: Element,
+    indent: int = 0,
+    decl: str = '<?xml version="1.0" encoding="utf-8"?>',
+):
     """Write the XML of the element and its children into the open file object.
-    The 'decl' value is output first if it is a non-empty string.
+
+    - `indent` is the number of blanks to use for each indentation level.
+    - `decl` is output first if it is non-empty.
     """
-    assert isinstance(indent, int) and indent >= 0
     if decl:
         outfile.write(decl + "\n")
-    _write(outfile, element, "", indent)
+    _write(outfile, element, "", max(0, indent))
 
 
 def _write(outfile, element, padding, indent):

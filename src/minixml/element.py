@@ -1,19 +1,17 @@
-"""Class to represent an XML element.
+"""Class Element representing an XML element.
 
 An instance of Element has a tag, attributes, children and possibly a
 parent. An instance can be part of at most one element tree. All
-operations should be performed using the methods, which will maintain
-the integrity of the references between instances.
+operations should be performed using the methods described below,
+which will maintain the integrity of the references between instances.
 """
-
-__all__ = ["Element"]
 
 import copy
 from xml.sax.saxutils import quoteattr
 
 
 class Element:
-    "XML element having a tag, attributes, parent (if any) and children (if any)."
+    "XML element having tag, attributes, parent and children."
 
     def __init__(self, tag: str, *children, **attributes):
         "The instance is initialized as a root element (i.e. it has no parent)."
@@ -29,7 +27,7 @@ class Element:
             self[name] = value
 
     def __str__(self):
-        "Return the string representation of the element's starting tag."
+        "Return the beginning of the element's XML code."
         result = []
         result.append(f"<{self.tag}")
         for name, value in self._attributes.items():
@@ -40,9 +38,9 @@ class Element:
             result.append("/>")
         return " ".join(result)
 
-    def __getitem__(self, key: [int, str]):
-        """If 'key' is int, get the key'th child.
-        If 'key' is str, get the value of the attribute.
+    def __getitem__(self, key: int | str):
+        """- If `key` is int, get the key'th child.
+        - If `key` is str, get the value of the attribute.
         """
         if isinstance(key, int):
             try:
@@ -54,21 +52,24 @@ class Element:
         except KeyError:
             raise KeyError(f"no attribute '{key}' in element {self}")
 
-    def __setitem__(self, key: [int, str], value):
-        """If 'key' is int, set the key'th child. Convert value to str if not Element.
-        If 'key' is str, set the value of the attribute.
+    def __setitem__(self, key: int | str, value):
+        """- If `key` is int, set the key'th child. Convert value to str if not Element.
+        - If `key` is str, set the value of the attribute.
+        The value is first converted to str.
         """
         if isinstance(key, int):
             try:
-                self._children[key] = value if isinstance(value, Element) else str(value)
+                self._children[key] = (
+                    value if isinstance(value, Element) else str(value)
+                )
             except IndexError:
                 raise IndexError(f"cannot set child '{key}' in element {self}")
         else:
-            self._attributes[key] = value
+            self._attributes[key] = str(value)
 
-    def __delitem__(self, key: [int, str]):
-        """If 'key' is int, delete the key'th child.
-        If 'key' is str, delete the attribute.
+    def __delitem__(self, key: int | str):
+        """- If `key` is int, delete the key'th child.
+        - If `key` is str, delete the attribute.
         """
         if isinstance(key, int):
             try:
@@ -81,9 +82,9 @@ class Element:
             except KeyError:
                 raise KeyError(f"no attribute '{key}' in element {self}")
 
-    def __contains__(self, key: [str, Element]):
-        """If 'key' is str, does this element have the given attribute?
-        If 'key' is an Element instance, is it among the children?
+    def __contains__(self, key: str | Element):
+        """- If `key` is str, does this element have the given attribute?
+        - If `key` is an Element instance, is it among the children?
         """
         if isinstance(key, Element):
             return key in self._children
@@ -102,7 +103,7 @@ class Element:
         "Are this element and the other equal, recursively? Ignores the parent."
         return not self.diff(other)
 
-    def __iadd__(self, other: [str, Element]):
+    def __iadd__(self, other: str | Element):
         "Append the other element to the end of the list of children of this element."
         self.append(other)
         return self
@@ -113,7 +114,7 @@ class Element:
         return self._tag
 
     @property
-    def parent(self) -> [None, Element]:
+    def parent(self) -> None | Element:
         "Return the parent, if any, of this element; read-only."
         return self._parent
 
@@ -163,25 +164,25 @@ class Element:
         return result
 
     def get(self, key: str, default=None):
-        "Get the value of the 'key' attribute, or return the default if not present."
+        "Get the value of the `key` attribute, or return the default if not present."
         return self._attributes.get(key, default)
 
     def set(self, key: str, value) -> None:
-        "Set the value of the attribute in this element."
-        self._attributes[key] = value
+        "Set the value (converted to str) of the attribute in this element."
+        self._attributes[key] = str(value)
 
-    def index(self, other: [str, Element]) -> int:
-        """Return the slot number for 'other' among the children of this element.
+    def index(self, other: str | Element) -> int:
+        """Return the position for `other` among the children of this element.
         Checks for element equality, not identity.
-        Raise IndexError if not present.
+        Raise ValueError if not present.
         """
         try:
             return self._children.index(other)
         except ValueError:
             raise ValueError(f"no element '{other}' among children")
 
-    def append(self, other: [str, Element]) -> None:
-        "Append the other element to the end of the list of children of this element."
+    def append(self, other: str | Element) -> None:
+        "Append `other` element to the end of the list of children of this element."
         if isinstance(other, Element):
             if other.parent:
                 raise ValueError(f"element '{other}' must have no parent")
@@ -191,8 +192,8 @@ class Element:
         if isinstance(other, Element):
             other._parent = self
 
-    def insert(self, i: int, other: [str, Element]) -> None:
-        "Insert 'other' at position 'i' in the list of children of this element."
+    def insert(self, i: int, other: str | Element) -> None:
+        "Insert `other` at position `i` in the list of children of this element."
         if isinstance(other, Element):
             if other.parent:
                 raise ValueError(f"element '{other}' must have no parent")
@@ -202,9 +203,9 @@ class Element:
         if isinstance(other, Element):
             other._parent = self
 
-    def replace(self, i: int, other: [str, Element]) -> [str, Element]:
-        """Replace the element at position 'i' in the list of children of
-        this element with 'other'. The replaced element is returned.
+    def replace(self, i: int, other: str | Element) -> str | Element:
+        """Replace the element at position `i` in the list of children of
+        this element with `other`. The replaced element is returned.
         """
         if isinstance(other, Element):
             if other.parent:
@@ -219,7 +220,7 @@ class Element:
             other._parent = self
         return result
 
-    def pop(self, i: [int, None]=None) -> [str, Element]:
+    def pop(self, i: int | None = None) -> str | Element:
         "Remove the element at position i (last if None) and return it."
         try:
             if i is None:
@@ -264,20 +265,13 @@ class Element:
                 child._parent = self
                 child._set_parent()
 
-    def walk(self, test=None):
-        """Walk over this element and all its Element children recursively,
-        yielding those elements that match the given test function.
-        If no test function given, yield all.
-        NOTE: The test function must handle both Element instances and strings.
-        """
-        if test is not None and not callable(test):
-            raise ValueError("'test' for method 'walk' must be a callable or None")
-        if test is None or test(self):
-            yield self
+    def iter(self):
+        "Yield this element and all its Element children recursively."
+        yield self
         for child in self:
             if isinstance(child, Element):
-                yield from child.walk(test=test)
-            elif test is None or test(child):
+                yield from child.iter()
+            else:
                 yield child
 
     def diff(self, other: Element):

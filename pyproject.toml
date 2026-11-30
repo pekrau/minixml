@@ -1,6 +1,6 @@
 [project]
 name = "minixml"
-version = "0.7.1"
+version = "0.8.0"
 description = "Minimalist package for reading, writing, creating and editing an XML element tree."
 readme = "README.md"
 authors = [
@@ -8,6 +8,7 @@ authors = [
 ]
 license = "MIT"
 license-files = ["LICENSE"]
+
 requires-python = ">=3.10"
 dependencies = []
 keywords = ["python", "package", "XML", "parse", "unparse"]
@@ -27,7 +28,7 @@ classifiers = [
 [project.urls]
 Homepage = "https://github.com/pekrau/minixml"
 Issues = "https://github.com/pekrau/minixml/issues"
-# Changelog = "https://github.com/me/spam/blob/master/CHANGELOG.md"
+# Changelog = "https://github.com/pekrau/minixml/blob/master/CHANGELOG.md"
 
 [build-system]
 requires = ["uv_build>=0.12.21,<0.13.0"]
