@@ -54,8 +54,7 @@ class Element:
 
     def __setitem__(self, key: int | str, value):
         """- If `key` is int, set the key'th child. Convert value to str if not Element.
-        - If `key` is str, set the value of the attribute.
-        The value is first converted to str.
+        - If `key` is str, set the value of the attribute. Convert value to str.
         """
         if isinstance(key, int):
             try:
@@ -265,8 +264,8 @@ class Element:
                 child._parent = self
                 child._set_parent()
 
-    def iter(self):
-        "Yield this element and all its Element children recursively."
+    def walk(self):
+        "Yield this element and all its Element children down the tree recursively."
         yield self
         for child in self:
             if isinstance(child, Element):

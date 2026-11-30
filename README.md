@@ -410,15 +410,15 @@ def copy() -> Element
 Make a copy of this element and its children (i.e. deepcopy).
 The returned copy element has no parent.
 
-<a id="minixml.element.Element.iter"></a>
+<a id="minixml.element.Element.walk"></a>
 
-#### iter
+#### walk
 
 ```python
-def iter()
+def walk()
 ```
 
-Yield this element and all its Element children recursively.
+Yield this element and all its Element children down the tree recursively.
 
 <a id="minixml.element.Element.diff"></a>
 
