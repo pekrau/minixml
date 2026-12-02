@@ -86,10 +86,10 @@ def test_tree_copy():
     assert a != ac
     assert a.diff(ac) == ("len", a, ac)
 
-def test_tree_iter():
+def test_tree_walk():
     "Return all elements in the tree, or those that match a test function."
     a = Element("a")
     b = a.create("b", property="heavy")
     c = a.create("c", style="blue")
     c.append("Some string")
-    assert list(a.iter()) == [a, b, c, "Some string"]
+    assert list(a.walk()) == [a, b, c, "Some string"]

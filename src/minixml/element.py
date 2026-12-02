@@ -269,7 +269,7 @@ class Element:
         yield self
         for child in self:
             if isinstance(child, Element):
-                yield from child.iter()
+                yield from child.walk()
             else:
                 yield child
 

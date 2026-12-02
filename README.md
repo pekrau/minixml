@@ -4,7 +4,8 @@ Minimalist package for reading, writing, creating and editing an XML element tre
 
 # Software
 
-There are no dependencies except for the standard Python library.
+There are no external dependencies. Only modules from the standard
+Python library are used.
 
 This code has been lovingly hand-crafted. No AI tools were used in its development.
 
@@ -35,17 +36,18 @@ svg.create(
     height=100,
     x=10,
     y=10,
-    style="fill:rgb(0,0,255);stroke-width:3;stroke:red",
+    style="fill:rgb(0,0,255); stroke-width:3; stroke:red",
 )
 
 
-# An element can also be created from scratch and subsequently appended.
+# An element can also be created in isolation and subsequently appended to a parent.
 t = minixml.Element("text", x=5, y=15, fill="red")
 t.append("I love SVG!")
 svg.append(t)
 
 
 # Accessing and modifying element attributes.
+# Note that attribute values are stored as str instances.
 assert t["x"] == "5"
 t["fill"] = "yellow"
 assert t["fill"] == "yellow"
@@ -55,7 +57,7 @@ assert t["fill"] == "yellow"
 xmlcode = minixml.unparse(svg, indent=2)
 
 
-# Ensure that unparse and parse are symmetric functions.
+# Ensure that the `unparse` and `parse` functions are inverses of each other.
 assert svg == minixml.parse(xmlcode)
 
 
@@ -157,8 +159,7 @@ def __setitem__(key: int | str, value)
 ```
 
 - If `key` is int, set the key'th child. Convert value to str if not Element.
-- If `key` is str, set the value of the attribute.
-The value is first converted to str.
+- If `key` is str, set the value of the attribute. Convert value to str.
 
 <a id="minixml.element.Element.__delitem__"></a>
 
