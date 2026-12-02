@@ -1,6 +1,6 @@
 [project]
 name = "minixml"
-version = "0.9.1"
+version = "0.9.2"
 description = "Minimalist package for reading, writing, creating and editing an XML element tree."
 readme = "README.md"
 authors = [

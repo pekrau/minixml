@@ -107,5 +107,4 @@ class ContentHandler(xml.sax.ContentHandler):
         self.stack.pop()
 
     def characters(self, content: str):
-        if content := content.strip():
-            self.stack[-1]._children.append(unescape(content))
+        self.stack[-1]._children.append(unescape(content))

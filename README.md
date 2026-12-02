@@ -54,15 +54,13 @@ assert t["fill"] == "yellow"
 
 
 # Serialize the Element tree into XML code; the XML declaration is prepended.
-xmlcode = minixml.unparse(svg, indent=2)
-
-
 # Ensure that the `unparse` and `parse` functions are inverses of each other.
+xmlcode = minixml.unparse(svg)
 assert svg == minixml.parse(xmlcode)
 
 
-# Display the result.
-print(xmlcode)
+# Produce indented XML for viewing.
+print(minixml.unparse(svg, indent=2))
 ```
 
 Produces:
@@ -70,7 +68,7 @@ Produces:
 ```svg
 <?xml version="1.0" encoding="utf-8"?>
 <svg width="320" height="130" xmlns="http://www.w3.org/2000/svg">
-  <rect width="300" height="100" x="10" y="10" style="fill:rgb(0,0,255);stroke-width:3;stroke:red"/>
+  <rect width="300" height="100" x="10" y="10" style="fill:rgb(0,0,255); stroke-width:3; stroke:red"/>
   <text x="5" y="15" fill="yellow">I love SVG!</text>
 </svg>
 ```
@@ -501,3 +499,22 @@ class ContentHandler(xml.sax.ContentHandler)
 
 Handle XML SAX parse events, turning them into an Element tree.
 
+# Changes
+
+## Version 0.9.2
+
+- Fixed bug in `parse` which stripped blanks wrongly.
+
+## Version 0.9.1
+
+- Fixed bug in `Element.walk()`
+
+## Version 0.9.0
+
+- Renamed method `iter()` to `walk()` (sorry, regretting previous change).
+
+## Version 0.8.0
+
+- Added method `iter()` yielding the element and all its children recursively.
+- Removed method `walk()`.
+- Corrected type hints.

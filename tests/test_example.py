@@ -2,6 +2,7 @@
 
 import pytest
 
+
 def test_example():
     import minixml
 
@@ -34,15 +35,13 @@ def test_example():
 
 
     # Serialize the Element tree into XML code; the XML declaration is prepended.
-    xmlcode = minixml.unparse(svg, indent=2)
-
-
-    # Ensure that unparse and parse are symmetric functions.
+    # Ensure that the `unparse` and `parse` functions are inverses of each other.
+    xmlcode = minixml.unparse(svg)
     assert svg == minixml.parse(xmlcode)
 
 
-    # Display the result.
-    print(xmlcode)
+    # Produce indented XML for viewing.
+    print(minixml.unparse(svg, indent=2))
 
 
 if __name__ == "__main__":
