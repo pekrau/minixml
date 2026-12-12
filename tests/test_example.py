@@ -2,10 +2,10 @@
 
 import pytest
 
+import minixml
+
 
 def test_example():
-    import minixml
-
     # Create the root element.
     svg = minixml.Element("svg", width=320, height=130, xmlns="http://www.w3.org/2000/svg")
 

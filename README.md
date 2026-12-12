@@ -501,6 +501,10 @@ Handle XML SAX parse events, turning them into an Element tree.
 
 # Changes
 
+## Version 0.9.4
+
+- Allow Python 3.12 and higher.
+
 ## Version 0.9.3
 
 - Bump requirements to Python 3.14.
