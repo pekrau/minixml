@@ -73,6 +73,35 @@ Produces:
 </svg>
 ```
 
+
+# Changes
+
+## Version 0.9.4
+
+- Allow Python 3.12 and higher.
+
+## Version 0.9.3
+
+- Bump requirements to Python 3.14.
+
+## Version 0.9.2
+
+- Fixed bug in `parse` which stripped blanks wrongly.
+
+## Version 0.9.1
+
+- Fixed bug in `Element.walk()`
+
+## Version 0.9.0
+
+- Renamed method `iter()` to `walk()` (sorry, regretting previous change).
+
+## Version 0.8.0
+
+- Added method `iter()` yielding the element and all its children recursively.
+- Removed method `walk()`.
+- Corrected type hints.
+
 # API
 
 The `minixml` namespace contains the features most client software will need:
@@ -498,31 +527,3 @@ class ContentHandler(xml.sax.ContentHandler)
 ```
 
 Handle XML SAX parse events, turning them into an Element tree.
-
-# Changes
-
-## Version 0.9.4
-
-- Allow Python 3.12 and higher.
-
-## Version 0.9.3
-
-- Bump requirements to Python 3.14.
-
-## Version 0.9.2
-
-- Fixed bug in `parse` which stripped blanks wrongly.
-
-## Version 0.9.1
-
-- Fixed bug in `Element.walk()`
-
-## Version 0.9.0
-
-- Renamed method `iter()` to `walk()` (sorry, regretting previous change).
-
-## Version 0.8.0
-
-- Added method `iter()` yielding the element and all its children recursively.
-- Removed method `walk()`.
-- Corrected type hints.

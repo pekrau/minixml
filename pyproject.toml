@@ -1,6 +1,6 @@
 [project]
 name = "minixml"
-version = "0.9.4"
+version = "0.9.5"
 description = "Minimalist package for reading, writing, creating and editing an XML element tree."
 readme = "README.md"
 authors = [
@@ -28,7 +28,7 @@ Homepage = "https://github.com/pekrau/minixml"
 Issues = "https://github.com/pekrau/minixml/issues"
 
 [build-system]
-requires = ["uv_build>=0.12.21,<=0.13.10"]
+requires = ["uv_build>=0.13.15,<0.14.0"]
 build-backend = "uv_build"
 
 [[tool.uv.index]]
