@@ -93,3 +93,4 @@ def test_tree_walk():
     c = a.create("c", style="blue")
     c.append("Some string")
     assert list(a.walk()) == [a, b, c, "Some string"]
+    assert list(a.walk(text=False)) == [a, b, c]

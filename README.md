@@ -76,6 +76,10 @@ Produces:
 
 # Changes
 
+## Version 0.9.5
+
+- Added option `text` to `Element.walk`
+
 ## Version 0.9.4
 
 - Allow Python 3.12 and higher.
@@ -362,6 +366,7 @@ def index(other: str | Element) -> int
 
 Return the position for `other` among the children of this element.
 Checks for element equality, not identity.
+
 Raise ValueError if not present.
 
 <a id="minixml.element.Element.append"></a>
@@ -425,6 +430,7 @@ def create(tag: str, **attributes) -> Element
 
 Create an element with the given tag and attributes,
 and append to the children of this element.
+
 Return the created element.
 
 <a id="minixml.element.Element.copy"></a>
@@ -443,10 +449,13 @@ The returned copy element has no parent.
 #### walk
 
 ```python
-def walk()
+def walk(text=True)
 ```
 
 Yield this element and all its Element children down the tree recursively.
+
+- If `text` is True, then elements that are str instances are also yielded,
+  else skip those.
 
 <a id="minixml.element.Element.diff"></a>
 
@@ -527,3 +536,4 @@ class ContentHandler(xml.sax.ContentHandler)
 ```
 
 Handle XML SAX parse events, turning them into an Element tree.
+

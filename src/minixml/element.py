@@ -173,6 +173,7 @@ class Element:
     def index(self, other: str | Element) -> int:
         """Return the position for `other` among the children of this element.
         Checks for element equality, not identity.
+
         Raise ValueError if not present.
         """
         try:
@@ -241,6 +242,7 @@ class Element:
     def create(self, tag: str, **attributes) -> Element:
         """Create an element with the given tag and attributes,
         and append to the children of this element.
+
         Return the created element.
         """
         # Ensure that the same class is used throughout.
@@ -264,13 +266,17 @@ class Element:
                 child._parent = self
                 child._set_parent()
 
-    def walk(self):
-        "Yield this element and all its Element children down the tree recursively."
+    def walk(self, text=True):
+        """Yield this element and all its Element children down the tree recursively.
+
+        - If `text` is True, then elements that are str instances are also yielded,
+          else skip those.
+        """
         yield self
         for child in self:
             if isinstance(child, Element):
-                yield from child.walk()
-            else:
+                yield from child.walk(text=text)
+            elif text:
                 yield child
 
     def diff(self, other: Element):
