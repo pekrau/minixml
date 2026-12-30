@@ -119,7 +119,7 @@ class Element:
 
     @property
     def attributes(self) -> dict:
-        """Return the dictionary of the attributes; read only.
+        """Return the dictionary of the attributes; read-only.
         This is a shallow copy of the dictionary in the instance. Changing
         it will therefore not affect the attributes in the instance.
         """
@@ -127,11 +127,21 @@ class Element:
 
     @property
     def children(self) -> list:
-        """Return the list of children; read only.
+        """Return the list of children; read-only.
+
         This is a shallow copy of the list in the instance. Changing it
         will therefore not affect the list of children in the instance.
         """
         return list(self._children)
+
+    @property
+    def element_children(self) -> list:
+        """Return the list of children that are instances of Element; read-only.
+
+        This is a shallow copy of the list in the instance. Changing it
+        will therefore not affect the list of children in the instance.
+        """
+        return [c for c in self._children if isinstance(c, Element)]
 
     @property
     def text(self) -> str:

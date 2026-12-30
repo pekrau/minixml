@@ -4,3 +4,4 @@ __version__ = "0.9.5"
 
 from .element import Element
 from .io import parse, read, unparse, write
+from .xpath import Xpath

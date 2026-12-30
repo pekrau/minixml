@@ -8,13 +8,18 @@ from .element import Element
 
 
 def parse(content: str, element_class=Element):
-    "Parse the given XML content (string). Return the root XML element."
+    """Return the root element after parsing the given XML content (string).
+
+    - `element_class` must be a class that behaves as `Element`.
+    """
     return read(io.StringIO(content), element_class=element_class)
 
 
 def read(filepath_or_stream, element_class=Element):
-    """Read and parse the file given by its path, or the open file object.
-    Return the root Element.
+    """Return the root element adter reading and parsing the file
+    given by its path, or the open file object.
+
+    - `element_class` must be a class that behaves as `Element`.
     """
     content_handler = ContentHandler(element_class=element_class)
     try:
