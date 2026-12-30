@@ -25,6 +25,7 @@ def test_create_attribute():
     del b["style"]
     assert "style" not in b
 
+
 def test_element_tree():
     "Element children creation and manipulation."
     a = Element("a")
@@ -66,6 +67,7 @@ def test_element_tree():
         i = a.index(b)
     assert a[-1] is d
 
+
 def test_tree_copy():
     "A copy creates new instances all the way down."
     x = Element("x")
@@ -85,6 +87,7 @@ def test_tree_copy():
     ac.create("d")
     assert a != ac
     assert a.diff(ac) == ("len", a, ac)
+
 
 def test_tree_walk():
     "Return all elements in the tree, or those that match a test function."

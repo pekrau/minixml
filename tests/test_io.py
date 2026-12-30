@@ -12,6 +12,7 @@ def test_parse():
     assert root.tag == "b"
     assert root["style"] == "c"
 
+
 def test_unparse():
     "Basic unparse operation."
     xml1 = '<b style="c">Some content</b>'
@@ -19,17 +20,19 @@ def test_unparse():
     xml2 = unparse(root, indent=0, decl=None)
     assert xml1 == xml2
 
+
 def test_indent():
     "Indentation."
     xml1 = '<b style="c">Some content<d>Another string</d></b>'
     root = parse(xml1)
-    xml2 = '''<b style="c">Some content
+    xml2 = """<b style="c">Some content
   <d>Another string</d>
-</b>'''
+</b>"""
     xml3 = unparse(root, indent=2, decl=None)
     assert xml2 == xml3
     xml4 = unparse(root, indent=0, decl=None)
     assert xml1 == xml4
+
 
 def test_file_like():
     "Use read/write with file-like objects."
@@ -43,6 +46,7 @@ def test_file_like():
     xml3 = outfile.getvalue()
     assert xml1 == xml3
 
+
 def test_escape():
     "Escaping of characters that might cause XML problems."
     xml1 = '<b style="c" comparison="&gt;">Some content&lt;<d>Another string</d></b>'
@@ -54,4 +58,3 @@ def test_escape():
     root2.create("d").append("Another string")
     xml3 = unparse(root2, decl=False)
     assert xml1 == xml3
-    

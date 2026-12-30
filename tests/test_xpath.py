@@ -79,7 +79,7 @@ def test_basic(example):
 def test_paths(example):
     result = Xpath("/bookstore/book/title")(example)
     assert len(result) == 4
-    assert result[0].text ==  "Everyday Italian"
+    assert result[0].text == "Everyday Italian"
 
     result = Xpath("/bookstore/book/author")(example)
     assert len(result) == 8
@@ -120,8 +120,16 @@ def test_children(example):
     result = Xpath("//book[author='Kurt Cagle']")(example)
     assert len(result) == 1
 
-    result = Xpath("//book[price>30.0]")(example)
+    result = Xpath("//book[price>35]")(example)
     assert len(result) == 2
+
+    result = Xpath("//book[price>35]/price")(example)
+    assert len(result) == 2
+    assert result[0].text == "49.99"
+
+    result = Xpath("/bookstore/book[price>35]/title")(example)
+    assert len(result) == 2
+    assert result[1].text == "Learning XML"
 
 
 def test_functions(example):
@@ -142,3 +150,7 @@ def test_functions(example):
     result = Xpath("title")(result[0])
     assert len(result) == 1
     assert result[0].text == "XQuery Kick Start"
+
+    result = Xpath("//book/price[text()]")(example)
+    assert len(result) == 4
+    assert result[3] == "39.95"

@@ -213,7 +213,7 @@ class Xpath:
                 case _:
                     raise ValueError
             self.selected = [e for e in self.selected if func(e)]
-            if next(self.tokens) != "]": # End of predicate.
+            if next(self.tokens) != "]":  # End of predicate.
                 raise ValueError
         elif op == "]":  # Test for attribute presence.
             self.selected = [e for e in self.selected if attr in e]
@@ -226,7 +226,9 @@ class Xpath:
             case "first":
                 if next(self.tokens) != ")":
                     raise ValueError
-                if next(self.tokens) != "]": # Not implemented: expression after 'first()'
+                if (
+                    next(self.tokens) != "]"
+                ):  # Not implemented: expression after 'first()'
                     raise ValueError
                 self.selected = [self.selected[0]]
 
@@ -240,30 +242,39 @@ class Xpath:
                 try:
                     match op:
                         case "=":
-                            self.selected = [self.selected[value-1]]
+                            self.selected = [self.selected[value - 1]]
                         case "!=":
-                            self.selected.pop(value-1)
+                            self.selected.pop(value - 1)
                         case "<":
-                            self.selected = self.selected[:value-1]
+                            self.selected = self.selected[: value - 1]
                         case "<=":
                             self.selected = self.selected[:value]
                         case ">":
                             self.selected = self.selected[value:]
                         case ">=":
-                            self.selected = self.selected[value-1:]
+                            self.selected = self.selected[value - 1 :]
                         case _:
                             raise ValueError
                 except IndexError:
                     raise ValueError
-                if next(self.tokens) != "]": # End of predicate.
+                if next(self.tokens) != "]":  # End of predicate.
                     raise ValueError
 
             case "last":
                 if next(self.tokens) != ")":
                     raise ValueError
-                if next(self.tokens) != "]": # Not implemented: expression after 'last()'
+                if (
+                    next(self.tokens) != "]"
+                ):  # Not implemented: expression after 'last()'
                     raise ValueError
                 self.selected = [self.selected[-1]]
+
+            case "text":
+                if next(self.tokens) != ")":
+                    raise ValueError
+                self.selected = [e.text for e in self.selected]
+                if next(self.tokens) != "]":  # End of predicate.
+                    raise ValueError
 
             case _:
                 raise ValueError
@@ -276,15 +287,8 @@ class Xpath:
                 value = value[1:-1]  # Remove quotes.
                 convert = str
             else:
-                try:
-                    value = int(value)
-                    convert = int
-                except (ValueError, TypeError):
-                    try:
-                        value = float(value)
-                        convert = float
-                    except (ValueError, TypeError):
-                        raise NotImplemented
+                value = number(value)
+                convert = number
             match op:
                 case "=":
                     func = lambda e: convert(e.text) == value
@@ -307,7 +311,7 @@ class Xpath:
                         result2.append(e)
                         break
             self.selected = result2
-            if next(self.tokens) != "]": # End of predicate.
+            if next(self.tokens) != "]":  # End of predicate.
                 raise ValueError
         elif op == "]":  # for Test child presence.
             result2 = []
@@ -321,7 +325,7 @@ class Xpath:
             raise ValueError
 
     def index_selection(self, token):
-        if next(self.tokens) != "]": # End of predicate.
+        if next(self.tokens) != "]":  # End of predicate.
             raise ValueError
         try:
             self.selected = [self.selected[int(token) - 1]]
@@ -362,3 +366,10 @@ def is_string(token):
     if len(token) <= 1:
         return False
     return token[0] in STRING_DELIMITERS and token[-1] in STRING_DELIMITERS
+
+
+def number(s):
+    try:
+        return int(s)
+    except ValueError:
+        return float(s)
